@@ -47,8 +47,8 @@
   .big { font-size: 25cqw; white-space: nowrap; line-height: .85; font-weight: 900; letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
   .unit { font-size: 5cqw; font-weight: 700; color: var(--muted); letter-spacing: 0; margin-left: 1cqw; }
 
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqh 6cqw; margin-top: 4cqh; }
-  .stat .n { font-size: 13cqw; font-weight: 900; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5cqh 6cqw; margin-top: 4cqh; }
+  .stat .n { white-space: nowrap; font-size: 13cqw; font-weight: 900; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
   .stat .l { font-size: 3.6cqw; color: var(--muted); margin-top: .8cqh; font-weight: 600; }
   .stat.wide { grid-column: span 2; }
 
@@ -88,7 +88,7 @@
   .photos img:first-child { grid-column: span 2; grid-row: span 2; }
 
   .summary { margin-top: 3cqh; border-radius: 5cqw; padding: 4cqh 6cqw; background: rgba(0,0,0,.28);
-    display: grid; grid-template-columns: 1fr 1fr; gap: 3.4cqh 5cqw; }
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.4cqh 5cqw; }
   .summary .n { font-size: 10cqw; }
 
   .bg-1 { background: radial-gradient(120% 80% at 10% 0%, #ff5a1f 0%, #c2185b 45%, #1a0b2e 100%); }
@@ -145,7 +145,7 @@ const cards = [];
 cards.push(["bg-1", `
   <div class="kicker">${D.year} · Year in Sport</div>
   <div class="spacer"></div>
-  <div class="big" style="font-size:37cqw">${D.year}</div>
+  <div class="big" style="font-size:34cqw">${D.year}</div>
   <h1>${esc(D.name)}, what a year.</h1>
   <p class="lead"><b>${plural(T.activities, "activity")}</b> across <b>${plural(T.active_days, "day")}</b>. Let's look back.</p>`]);
 
@@ -274,12 +274,39 @@ const els = [...host.children], fills = [...prog.querySelectorAll("i")];
 const DURATION = 6500;
 let idx = 0, elapsed = 0, last = performance.now(), paused = false;
 
+const fmtCount = (v, dec) => v.toLocaleString("en-US", {minimumFractionDigits: dec, maximumFractionDigits: dec});
+
+// Shrink big numbers that don't fit their box. Phone fonts (SF Pro, Roboto) are
+// wider than Segoe UI, so a size that fits on Windows can overflow on a phone.
+// CSS sizes are the maximum; this only ever scales text down.
+function fitText(card) {
+  card.querySelectorAll(".big, .stat .n").forEach(el => {
+    if (el.dataset.fs === undefined) el.dataset.fs = el.style.fontSize;  // authored inline size, if any
+    el.style.fontSize = el.dataset.fs;
+    // Measure with the final values: a count-up in progress is narrower.
+    const counters = [...el.querySelectorAll("[data-count]")];
+    const shown = counters.map(c => c.textContent);
+    counters.forEach(c => c.textContent = fmtCount(+c.dataset.count, +c.dataset.dec));
+    if (el.scrollWidth > el.clientWidth) {
+      const px = parseFloat(getComputedStyle(el).fontSize);
+      el.style.fontSize = (px * el.clientWidth / el.scrollWidth * 0.97) + "px";
+    }
+    counters.forEach((c, i) => c.textContent = shown[i]);
+  });
+  // Numbers in one grid share the smallest fitted size so they stay uniform.
+  card.querySelectorAll(".grid, .summary").forEach(g => {
+    const ns = [...g.querySelectorAll(".stat .n")];
+    const min = Math.min(...ns.map(n => parseFloat(getComputedStyle(n).fontSize)));
+    ns.forEach(n => n.style.fontSize = min + "px");
+  });
+}
+
 function countUp(card) {
   card.querySelectorAll("[data-count]").forEach(el => {
     const to = +el.dataset.count, dec = +el.dataset.dec, t0 = performance.now();
     const tick = now => {
       const p = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = (to * e).toLocaleString("en-US", {minimumFractionDigits: dec, maximumFractionDigits: dec});
+      el.textContent = fmtCount(to * e, dec);
       if (p < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
@@ -295,6 +322,7 @@ function show(i) {
     c.querySelectorAll(".cols .c").forEach(f => f.style.height = j === idx ? f.dataset.h + "%" : "0");
   });
   fills.forEach((f, j) => f.style.width = j < idx ? "100%" : "0");
+  fitText(els[idx]);
   countUp(els[idx]);
   history.replaceState(null, "", "#" + (idx + 1));
 }
@@ -332,6 +360,10 @@ document.addEventListener("keydown", hideHint, {once: true});
 
 show((parseInt(location.hash.slice(1)) || 1) - 1);
 requestAnimationFrame(frame);
+// Refit when the screen size changes (rotation, window resize) or web fonts load.
+const refit = () => fitText(els[idx]);
+addEventListener("resize", refit);
+document.fonts && document.fonts.ready.then(refit);
 </script>
 </body>
 </html>
