@@ -1,0 +1,80 @@
+{
+  ".mcp.json": {
+    "mtime": 1797083352.4148266,
+    "seen": 1797086365.3661025,
+    "ast_hash": "3a0a267125275a9fde60aae62c9950b1",
+    "semantic_hash": "3a0a267125275a9fde60aae62c9950b1"
+  },
+  "export_135638375/messaging.json": {
+    "mtime": 1797082228.5612283,
+    "seen": 1797086365.3661103,
+    "ast_hash": "3b976af7712ea52c75caf54ec1a3fa5b",
+    "semantic_hash": "3b976af7712ea52c75caf54ec1a3fa5b"
+  },
+  "year_in_sport/__init__.py": {
+    "mtime": 1797082228.5942256,
+    "seen": 1797086365.366114,
+    "ast_hash": "daa06e76cf4a9928031323b51405204a",
+    "semantic_hash": "daa06e76cf4a9928031323b51405204a"
+  },
+  "year_in_sport/__main__.py": {
+    "mtime": 1797082228.595226,
+    "seen": 1797086365.3661165,
+    "ast_hash": "f1bd242427e2f6cf8a11a778c6cb1814",
+    "semantic_hash": "f1bd242427e2f6cf8a11a778c6cb1814"
+  },
+  "year_in_sport/activities.py": {
+    "mtime": 1797082228.5962284,
+    "seen": 1797086365.3661196,
+    "ast_hash": "5fd29ed3e057199af999d8c6a9472c3b",
+    "semantic_hash": "5fd29ed3e057199af999d8c6a9472c3b"
+  },
+  "year_in_sport/photos.py": {
+    "mtime": 1797082228.5972252,
+    "seen": 1797086365.3661225,
+    "ast_hash": "2cf292fa357fb1fe9d038bb88fff31c7",
+    "semantic_hash": "2cf292fa357fb1fe9d038bb88fff31c7"
+  },
+  "year_in_sport/render.py": {
+    "mtime": 1797082228.5982263,
+    "seen": 1797086365.3661253,
+    "ast_hash": "1ea0b637ca0e159eff15491489a90783",
+    "semantic_hash": "1ea0b637ca0e159eff15491489a90783"
+  },
+  "year_in_sport/stats.py": {
+    "mtime": 1797082228.6002257,
+    "seen": 1797086365.3661282,
+    "ast_hash": "c3645c1ba17bb7f5623e0d5e78b4c35e",
+    "semantic_hash": "c3645c1ba17bb7f5623e0d5e78b4c35e"
+  },
+  "year_in_sport/tracks.py": {
+    "mtime": 1797082228.6022258,
+    "seen": 1797086365.3661306,
+    "ast_hash": "31dff7b48b82a7b8023688a3b6796475",
+    "semantic_hash": "31dff7b48b82a7b8023688a3b6796475"
+  },
+  "2026/report/index.html": {
+    "mtime": 1797082227.9782262,
+    "seen": 1797086365.3661335,
+    "ast_hash": "3c76a84f0e3e8fe82d70236b45e818d5",
+    "semantic_hash": "3c76a84f0e3e8fe82d70236b45e818d5"
+  },
+  "README.md": {
+    "mtime": 1797082228.169227,
+    "seen": 1797086365.366136,
+    "ast_hash": "124f6cb40e526d1a266df9fb3d7827b7",
+    "semantic_hash": "124f6cb40e526d1a266df9fb3d7827b7"
+  },
+  "requirements.txt": {
+    "mtime": 1797082228.592225,
+    "seen": 1797086365.366139,
+    "ast_hash": "899356346851cda976a3693a2ad7ce6e",
+    "semantic_hash": "899356346851cda976a3693a2ad7ce6e"
+  },
+  "year_in_sport/template.html": {
+    "mtime": 1797082228.6012268,
+    "seen": 1797086365.3661418,
+    "ast_hash": "c49ee0f2f1eee87849bf4d73b763b4b6",
+    "semantic_hash": "c49ee0f2f1eee87849bf4d73b763b4b6"
+  }
+}
